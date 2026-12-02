@@ -1,15 +1,39 @@
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import type { Metadata, Viewport } from "next"
+import { Fraunces, Geist_Mono, Inter } from "next/font/google"
 
 import "./globals.css"
-import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@/lib/utils";
+import { SITE } from "@/lib/site"
+import { cn } from "@/lib/utils"
 
-const inter = Inter({subsets:['latin'],variable:'--font-sans'})
+const inter = Inter({ subsets: ["latin"], variable: "--font-sans" })
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-display" })
+const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
-const fontMono = Geist_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
-})
+const title = "CleanHaus Home Services | House Cleaning with Up-Front Pricing"
+const description =
+  "Standard, deep, recurring, move-in/move-out and commercial cleaning in Summit, Westfield, Montclair, Short Hills and nearby towns. See your estimate in seconds and request a free quote."
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
+  title,
+  description,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: SITE.name,
+    title,
+    description,
+    locale: "en_US",
+  },
+  twitter: { card: "summary_large_image", title, description },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#fbf9f5",
+  colorScheme: "light",
+  viewportFit: "cover",
+}
 
 export default function RootLayout({
   children,
@@ -19,11 +43,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
+      className={cn("antialiased font-sans", inter.variable, fraunces.variable, fontMono.variable)}
     >
       <body>
-        <ThemeProvider>{children}</ThemeProvider>
+        {children}
       </body>
     </html>
   )
