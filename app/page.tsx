@@ -58,7 +58,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "Can you see my home before giving me a price?",
-    a: "Yes. Request a free in-person quote by choosing “Not sure yet – free in-person quote” in the quote form.",
+    a: "Yes. Request a free walkthrough using the form at the bottom of this page, and we’ll come see your home.",
   },
   {
     q: "When will the cleaner arrive?",
@@ -70,7 +70,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
   },
   {
     q: "My town isn’t on the list. Can you still help?",
-    a: "Possibly. Send a quote request with your ZIP code and we’ll confirm whether we serve your area and what it costs.",
+    a: "Possibly. Request a free walkthrough with your address and we’ll confirm whether we serve your area and what it costs.",
   },
 ]
 
@@ -142,20 +142,17 @@ export default function Page() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#quote" className={primaryButtonClass}>
-                  Request a Free Quote <ArrowRight aria-hidden className="size-4" />
+                  Request a Free Walkthrough <ArrowRight aria-hidden className="size-4" />
                 </a>
-                <a href="#estimate" className={cn(secondaryButtonClass, "lg:hidden")}>
-                  See my price
-                </a>
-                <a href="#services" className={cn(secondaryButtonClass, "hidden lg:inline-flex")}>
-                  Explore services
+                <a href="#estimate" className={secondaryButtonClass}>
+                  Generate a free online quote
                 </a>
               </div>
               <ul className="mt-8 grid gap-3 text-[0.95rem] sm:grid-cols-1">
                 {[
                   "No long-term contract on recurring cleaning",
                   "Any extra charge is discussed with you first",
-                  "Free in-person quotes available",
+                  "Free walkthroughs available",
                 ].map((t) => (
                   <li key={t} className="flex items-center gap-3">
                     <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
@@ -212,12 +209,12 @@ export default function Page() {
               })}
               <li className="flex flex-col justify-center rounded-2xl bg-primary p-6 text-primary-foreground">
                 <h3 className="text-xl font-semibold">Not sure which one you need?</h3>
-                <p className="mt-2 opacity-90">Ask for a free in-person quote and we’ll help you choose.</p>
+                <p className="mt-2 opacity-90">Request a free walkthrough and we’ll help you choose.</p>
                 <a
                   href="#quote"
                   className="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-primary-foreground px-5 py-3 font-semibold text-primary transition-opacity hover:opacity-90"
                 >
-                  Request a Free Quote <ArrowRight aria-hidden className="size-4" />
+                  Request a Free Walkthrough <ArrowRight aria-hidden className="size-4" />
                 </a>
               </li>
             </ul>
@@ -240,7 +237,7 @@ export default function Page() {
                 {
                   icon: MessageSquare,
                   title: "Send your request",
-                  body: "Tell us how to reach you and your ZIP code. Add a preferred date and arrival window if you like.",
+                  body: "Tell us how to reach you and your address. Add a preferred date and arrival window if you like.",
                 },
                 {
                   icon: CalendarCheck,
@@ -293,7 +290,7 @@ export default function Page() {
                 add-ons are priced the same everywhere.
               </SectionHeading>
               <a href="#estimate" className={cn(secondaryButtonClass, "mt-8")}>
-                Get my estimate
+                Generate a free online quote
               </a>
             </div>
             <div className="rounded-2xl border border-border bg-card p-2 sm:p-4">
@@ -335,7 +332,7 @@ export default function Page() {
         <section id="areas" aria-labelledby="areas-title" className="bg-secondary/60 py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <SectionHeading id="areas-title" eyebrow="Service areas" title={`Proudly cleaning homes in ${TOWNS.length} towns`}>
-              Don’t see yours? Send a quote request with your ZIP code and we’ll confirm.
+              Don’t see yours? Request a free walkthrough with your address and we’ll confirm.
             </SectionHeading>
             <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-3 lg:grid-cols-5">
               {TOWNS.map((t) => (
@@ -368,14 +365,14 @@ export default function Page() {
 
         {/* QUOTE */}
         <section id="quote" aria-labelledby="quote-title" className="scroll-mt-16 bg-primary py-16 text-primary-foreground sm:py-24">
-          <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
+          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1.25fr] lg:gap-16">
             <div>
-              <p className="text-sm font-semibold tracking-wide uppercase opacity-80">Free quote</p>
+              <p className="text-sm font-semibold tracking-wide uppercase opacity-80">Free walkthrough</p>
               <h2 id="quote-title" className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Request a Free Quote
+                Request a Free Walkthrough
               </h2>
               <p className="mt-4 text-lg opacity-90">
-                Tell us a little about your home. We’ll contact you to confirm your price and schedule. Nothing is booked until you agree.
+                Tell us where your home is and how to reach you. We’ll contact you to confirm your price and a time for your walkthrough. Nothing is booked until you agree.
               </p>
               {(SITE.phone || SITE.email) && (
                 <ul className="mt-8 space-y-3 text-lg">
@@ -388,8 +385,8 @@ export default function Page() {
                   )}
                   {SITE.email && (
                     <li>
-                      <a href={`mailto:${SITE.email}`} className="inline-flex items-center gap-3 font-semibold underline-offset-4 hover:underline">
-                        <Mail aria-hidden className="size-5" /> {SITE.email}
+                      <a href={`mailto:${SITE.email}`} className="inline-flex max-w-full items-center gap-3 font-semibold underline-offset-4 [overflow-wrap:anywhere] hover:underline">
+                        <Mail aria-hidden className="size-5 shrink-0" /> {SITE.email}
                       </a>
                     </li>
                   )}
@@ -411,7 +408,7 @@ export default function Page() {
               Standard, recurring, deep, move-in/move-out and commercial cleaning with up-front estimates.
             </p>
             <a href="#quote" className={cn(primaryButtonClass, "mt-5 px-4 py-2.5 text-sm")}>
-              Request a Free Quote
+              Request a Free Walkthrough
             </a>
           </div>
           <nav aria-label="Footer">
@@ -440,7 +437,7 @@ export default function Page() {
                 </li>
               )}
               <li>
-                <a href="#quote" className="hover:text-foreground">Quote request form</a>
+                <a href="#quote" className="hover:text-foreground">Walkthrough request form</a>
               </li>
               <li>
                 <a href="#areas" className="hover:text-foreground">Towns we serve</a>

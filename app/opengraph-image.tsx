@@ -23,7 +23,7 @@ export default function Image() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 92, fontWeight: 700, lineHeight: 1.05 }}>CleanHaus Home Services</div>
           <div style={{ fontSize: 44, marginTop: 24, color: "#cfe0f5" }}>
-            Home cleaning with the price up front. Request a free quote.
+            Home cleaning with the price up front. Request a free walkthrough.
           </div>
         </div>
       </div>

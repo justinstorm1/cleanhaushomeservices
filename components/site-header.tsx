@@ -50,8 +50,8 @@ export function SiteHeader() {
           </a>
         )}
         <a href="#quote" className={cn(primaryButtonClass, "px-3 py-2 text-sm sm:px-4 sm:py-2.5")}>
-          <span className="sm:hidden">Free Quote</span>
-          <span className="hidden sm:inline">Request a Free Quote</span>
+          <span className="sm:hidden">Free Walkthrough</span>
+          <span className="hidden sm:inline">Request a Free Walkthrough</span>
         </a>
         <button
           type="button"
@@ -82,7 +82,7 @@ export function SiteHeader() {
           )}
           <li className="pt-2">
             <a href="#quote" onClick={() => setOpen(false)} className={cn(primaryButtonClass, "w-full")}>
-              Request a Free Quote
+              Request a Free Walkthrough
             </a>
           </li>
         </ul>
@@ -125,7 +125,7 @@ export function MobileCta() {
           </a>
         )}
         <a href="#quote" tabIndex={show ? 0 : -1} className={cn(primaryButtonClass, "flex-1")}>
-          Request a Free Quote
+          Request a Free Walkthrough
         </a>
       </div>
     </div>

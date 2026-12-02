@@ -18,7 +18,7 @@ type Status =
   | { kind: "handoff"; via: "WhatsApp" | "email"; href: string }
   | { kind: "error"; message: string }
 
-type Errors = Partial<Record<"name" | "contact" | "zip" | "service", string>>
+type Errors = Partial<Record<"name" | "contact" | "address" | "zip" | "service", string>>
 
 function todayISO() {
   const d = new Date()
@@ -49,6 +49,7 @@ export function QuoteForm() {
       e.contact = "Please enter a phone number with area code."
     if (method === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact))
       e.contact = "Please enter a valid email address."
+    if (String(fd.get("address") || "").trim().length < 5) e.address = "Please enter your street address."
     if (!/^\d{5}$/.test(String(fd.get("zip") || "").trim())) e.zip = "Please enter a 5-digit ZIP code."
     if (!fd.get("service")) e.service = "Please choose a service."
     return e
@@ -60,7 +61,7 @@ export function QuoteForm() {
     const fd = new FormData(ev.currentTarget)
     const e = validate(fd)
     setErrors(e)
-    const firstBad = (["name", "contact", "zip", "service"] as const).find((k) => e[k])
+    const firstBad = (["name", "contact", "address", "zip", "service"] as const).find((k) => e[k])
     if (firstBad) {
       document.getElementById(`q-${firstBad}`)?.focus()
       return
@@ -70,7 +71,7 @@ export function QuoteForm() {
     const serviceValue = String(fd.get("service"))
     const serviceName =
       serviceValue === NOT_SURE
-        ? "Not sure yet – free in-person quote visit"
+        ? "Not sure yet – help me choose"
         : SERVICES.find((s) => s.key === serviceValue)?.name ?? serviceValue
     // Only include the estimate if it still matches the chosen service.
     const est = attached && attached.service === serviceValue ? attached : null
@@ -79,6 +80,7 @@ export function QuoteForm() {
       name: String(fd.get("name")).trim(),
       contactMethod: method === "phone" ? "Phone" : "Email",
       [method]: String(fd.get("contact")).trim(),
+      address: String(fd.get("address")).trim(),
       zip: String(fd.get("zip")).trim(),
       service: serviceName,
       town: est?.town ?? "",
@@ -90,10 +92,11 @@ export function QuoteForm() {
     }
 
     const text = [
-      `Quote request – ${SITE.name}`,
+      `Free walkthrough request – ${SITE.name}`,
       "",
       `Name: ${data.name}`,
       `${data.contactMethod}: ${data[method]}`,
+      `Address: ${data.address}`,
       `ZIP: ${data.zip}${data.town ? ` (${data.town})` : ""}`,
       `Service: ${data.service}`,
       data.preferredDate || data.arrivalWindow
@@ -112,7 +115,7 @@ export function QuoteForm() {
         const res = await fetch(SITE.quoteEndpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...data, _subject: `Quote request – ${data.name}`, message: text }),
+          body: JSON.stringify({ ...data, _subject: `Walkthrough request – ${data.name}`, message: text }),
         })
         if (!res.ok) throw new Error(String(res.status))
         setStatus({ kind: "sent" })
@@ -136,7 +139,7 @@ export function QuoteForm() {
     }
 
     if (SITE.email) {
-      const href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Quote request – ${data.name}`)}&body=${encodeURIComponent(text)}`
+      const href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Walkthrough request – ${data.name}`)}&body=${encodeURIComponent(text)}`
       window.location.href = href
       setStatus({ kind: "handoff", via: "email", href })
       return
@@ -145,7 +148,7 @@ export function QuoteForm() {
     setStatus({
       kind: "error",
       message:
-        "Sorry, online quote requests aren’t connected yet, so your request was not sent." +
+        "Sorry, online requests aren’t connected yet, so your request was not sent." +
         (SITE.phone ? ` Please call us at ${SITE.phone}.` : ""),
     })
   }
@@ -181,7 +184,7 @@ export function QuoteForm() {
     errors[k] ? { "aria-invalid": true as const, "aria-describedby": `q-${k}-err` } : {}
 
   return (
-    <form ref={formRef} noValidate onSubmit={onSubmit} className="space-y-5" aria-label="Request a free quote">
+    <form ref={formRef} noValidate onSubmit={onSubmit} className="space-y-5" aria-label="Request a free walkthrough">
       {attached && (
         <div className="rounded-xl border border-primary/30 bg-secondary p-4 text-sm">
           <div className="flex items-start justify-between gap-3">
@@ -238,6 +241,22 @@ export function QuoteForm() {
         {err("contact")}
       </fieldset>
 
+      <div>
+        <label htmlFor="q-address" className={labelClass}>
+          Street address
+        </label>
+        <input
+          id="q-address"
+          name="address"
+          autoComplete="street-address"
+          placeholder="123 Main St, Apt 4"
+          className={inputClass}
+          required
+          {...a11y("address")}
+        />
+        {err("address")}
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="q-zip" className={labelClass}>
@@ -274,7 +293,7 @@ export function QuoteForm() {
                 {s.name}
               </option>
             ))}
-            <option value={NOT_SURE}>Not sure yet – free in-person quote</option>
+            <option value={NOT_SURE}>Not sure yet – help me choose</option>
           </select>
           {err("service")}
         </div>
@@ -328,7 +347,7 @@ export function QuoteForm() {
 
       <button type="submit" className={cn(primaryButtonClass, "w-full sm:w-auto")} disabled={status.kind === "sending"}>
         <Send aria-hidden className="size-4" />
-        {status.kind === "sending" ? "Sending…" : "Request a Free Quote"}
+        {status.kind === "sending" ? "Sending…" : "Request a Free Walkthrough"}
       </button>
 
       <div aria-live="polite">

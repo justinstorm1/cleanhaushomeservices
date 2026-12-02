@@ -11,7 +11,7 @@ const fontMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 
 const title = "CleanHaus Home Services | House Cleaning with Up-Front Pricing"
 const description =
-  "Standard, deep, recurring, move-in/move-out and commercial cleaning in Summit, Westfield, Montclair, Short Hills and nearby towns. See your estimate in seconds and request a free quote."
+  "Standard, deep, recurring, move-in/move-out and commercial cleaning in Summit, Westfield, Montclair, Short Hills and nearby towns. Generate a free online quote in seconds and request a free walkthrough."
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
