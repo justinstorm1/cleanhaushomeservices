@@ -142,7 +142,7 @@ export default function Page() {
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <a href="#quote" className={primaryButtonClass}>
-                  Request a Free Walkthrough <ArrowRight aria-hidden className="size-4" />
+                  Send My Request <ArrowRight aria-hidden className="size-4" />
                 </a>
                 <a href="#estimate" className={secondaryButtonClass}>
                   Generate a free online quote
@@ -214,7 +214,7 @@ export default function Page() {
                   href="#quote"
                   className="mt-5 inline-flex w-fit items-center gap-2 rounded-xl bg-primary-foreground px-5 py-3 font-semibold text-primary transition-opacity hover:opacity-90"
                 >
-                  Request a Free Walkthrough <ArrowRight aria-hidden className="size-4" />
+                  Send My Request <ArrowRight aria-hidden className="size-4" />
                 </a>
               </li>
             </ul>
@@ -369,7 +369,7 @@ export default function Page() {
             <div>
               <p className="text-sm font-semibold tracking-wide uppercase opacity-80">Free walkthrough</p>
               <h2 id="quote-title" className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Request a Free Walkthrough
+                Send My Request
               </h2>
               <p className="mt-4 text-lg opacity-90">
                 Tell us where your home is and how to reach you. We’ll contact you to confirm your price and a time for your walkthrough. Nothing is booked until you agree.
@@ -408,7 +408,7 @@ export default function Page() {
               Standard, recurring, deep, move-in/move-out and commercial cleaning with up-front estimates.
             </p>
             <a href="#quote" className={cn(primaryButtonClass, "mt-5 px-4 py-2.5 text-sm")}>
-              Request a Free Walkthrough
+              Send My Request
             </a>
           </div>
           <nav aria-label="Footer">

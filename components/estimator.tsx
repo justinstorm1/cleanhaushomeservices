@@ -265,7 +265,7 @@ export function Estimator() {
           </p>
         )}
         <button type="button" onClick={request} className={cn(primaryButtonClass, "mt-4 w-full")}>
-          Request a Free Walkthrough
+          Send My Request
           <ArrowRight aria-hidden className="size-4" />
         </button>
         <p role="alert" className="mt-2 min-h-5 text-sm font-medium text-destructive">

@@ -347,7 +347,7 @@ export function QuoteForm() {
 
       <button type="submit" className={cn(primaryButtonClass, "w-full sm:w-auto")} disabled={status.kind === "sending"}>
         <Send aria-hidden className="size-4" />
-        {status.kind === "sending" ? "Sending…" : "Request a Free Walkthrough"}
+        {status.kind === "sending" ? "Sending…" : "Send My Request"}
       </button>
 
       <div aria-live="polite">
